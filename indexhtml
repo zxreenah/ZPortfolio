@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Zareenah Ahmed | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-alt: #020617;
+      --card: #020617;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0, #020617 50%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      padding: 1.75rem 1.5rem;
+      margin-bottom: 2rem;
+      border-radius: 1.5rem;
+      background: radial-gradient(circle at top left, #1d4ed8 0, #020617 45%, #000 100%);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      box-shadow:
+        0 20px 40px rgba(15, 23, 42, 0.9),
+        0 0 0 1px rgba(15, 23, 42, 0.8);
+    }
+
+    header-top {
+      display: flex;
+    }
+
+    @media (min-width: 720px) {
+      header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .hero-text {
+      max-width: 680px;
+    }
+
+    .name {
+      font-size: clamp(2rem, 3vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.35rem;
+    }
+
+    .tagline {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      color: #e5e7eb;
+      white-space: nowrap;
+    }
+
+    .hero-subtext {
+      font-size: 0.95rem;
+      color: #e5e7eb;
+      max-width: 640px;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 0.5rem;
+    }
+
+    .nav a {
+      font-size: 0.8rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--muted);
+      transition: all 0.18s ease-out;
+    }
+
+    .nav a:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.4);
+    }
+
+    .sections {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    section {
+      border-radius: 1.25rem;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid var(--border);
+      padding: 1.4rem 1.4rem 1.25rem;
+      backdrop-filter: blur(18px);
+      box-shadow:
+        0 18px 35px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(15, 23, 42, 0.9);
+    }
+
+    section h2 {
+      font-size: 1.15rem;
+      margin-bottom: 0.85rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .section-tagline {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.93rem;
+    }
+
+    .list li {
+      padding-left: 0.9rem;
+      position: relative;
+    }
+
+    .list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.9rem;
+      top: 0.1rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 800px) {
+      .two-col {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.3rem;
+    }
+
+    .chip {
+      font-size: 0.78rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      color: var(--muted);
+    }
+
+    .highlight {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.15), transparent);
+      border-radius: 0.6rem;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-bottom: 0.85rem;
+      font-size: 0.9rem;
+    }
+
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.3rem;
+    }
+
+    .skill {
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: #e5e7eb;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      padding: 2.5rem 1.25rem 1rem;
+    }
+
+    .contact-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+
+    .accent {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="hero-text">
+        <div class="name">Zareenah Ahmed</div>
+        <div class="tagline">
+          Computer Engineering student • Women in Technology Ambassador • STEM, leadership, and social impact advocate
+        </div>
+
+        <div class="pill-row">
+          <span class="pill">Computer Engineering (UGA)</span>
+          <span class="pill">Future Electrical Engineering double major</span>
+          <span class="pill">WIT Girl of the Year 2023</span>
+          <span class="pill">NCWIT Honoree 2024</span>
+        </div>
+
+        <p class="hero-subtext">
+          I’m passionate about technology, equity, and storytelling—building a path at the intersection of engineering,
+          leadership, and community impact. From research and hackathons to national youth collaboratives and autism
+          advocacy, I love using STEM to create real-world change.
+        </p>
+
+        <nav class="nav">
+          <a href="#research">Research</a>
+          <a href="#bootcamps">Bootcamps</a>
+          <a href="#awards">Awards</a>
+          <a href="#hackathons">Hackathons</a>
+          <a href="#activities">Activities</a>
+          <a href="#volunteer">Volunteer</a>
+          <a href="#skills">Skills</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="sections">
+      <!-- ABOUT / WIT -->
+      <section id="about">
+        <h2>About</h2>
+        <div class="two-col">
+          <div>
+            <p class="section-tagline">
+              A blend of engineering, public speaking, and service—rooted in STEM access for girls and underserved communities.
+            </p>
+            <div class="highlight">
+              Women in Technology (WIT) is an organization dedicated to empowering girls and women in STEM through
+              education, mentorship, and leadership development. I serve as a WIT Girl Ambassador and remain actively
+              involved with WIT Girls events and programming.
+            </div>
+            <p style="font-size:0.92rem;color:var(--muted);">
+              I have spoken at multiple WIT Girls events throughout high school and my freshman year of college and
+              served as a speaker for the WIT Girls Job Shadow program, sharing my journey in STEM to inspire younger
+              students. I am currently part of the UGA Women in Technology chapter and hope to one day serve as an
+              officer and continue expanding outreach and impact.
+            </p>
+          </div>
+          <div>
+            <p style="font-size:0.9rem;color:var(--muted);">
+              I am currently pursuing an undergraduate degree in Computer Engineering with plans to double major in
+              Electrical Engineering. I am also exploring long-term pathways in law and medicine—especially pediatrics—
+              while staying grounded in my love for technology, fashion, and community advocacy.
+            </p>
+            <p style="font-size:0.9rem;color:var(--muted);margin-top:0.5rem;">
+              Beyond campus, I volunteer at a children’s hospital and am completing a Women in Business Leadership
+              course through Emory University’s Goizueta School of Business (expected completion: January 2026).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESEARCH -->
+      <section id="research">
+        <h2>Research Experience</h2>
+        <p class="section-tagline">
+          Hands-on exposure to computing, research methods, and collaborative problem solving.
+        </p>
+        <ul class="list">
+          <li>
+            <strong>Paid Research Program – Georgia Tech College of Computing & NCWIT</strong><br />
+            June 2023 – April 2024
+          </li>
+        </ul>
+      </section>
+
+      <!-- BOOTCAMPS -->
+      <section id="bootcamps">
+        <h2>Technical & STEM Bootcamps</h2>
+        <p class="section-tagline">
+          Multi-year participation in national STEM, coding, and engineering programs across leading universities.
+        </p>
+        <ul class="list">
+          <li>Spark Mindset Cyberspace Remote Camp</li>
+          <li>SANS Cyber Camp Remote Camp for Teens</li>
+          <li>University of Tennessee at Chattanooga – Virtual COVID-19 R Coding Bootcamp</li>
+          <li>Georgia Tech – Students Exploring Engineering High School Leadership Event</li>
+          <li>Delaware State University – GenCyber High School Camp</li>
+          <li>Women in Technology (WIT) – Mentor/Protégé Program</li>
+          <li>Cornell University – Girls Who Code High School Program</li>
+          <li>Columbia University – Girls Who Code High School Program</li>
+          <li>UC Berkeley – Engineering High School Program</li>
+          <li>Kode with Klossy – Summer Program (2020)</li>
+          <li>Harvard – Mentor/Mentee Program</li>
+          <li>Georgia Tech – BridgeUP Summer Program</li>
+          <li>
+            MIT – Summer Program via Muslim Student Association<br />
+            <span class="chip-row">
+              <span class="chip">Discrete Mathematics</span>
+              <span class="chip">Robotics</span>
+              <span class="chip">Biotechnology</span>
+            </span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- AWARDS -->
+      <section id="awards">
+        <h2>Awards & Citations</h2>
+        <p class="section-tagline">
+          Recognition for leadership, technical excellence, writing, and community impact.
+        </p>
+        <ul class="list">
+          <li>Women in Technology (WIT) Girl of the Year – 2023 (State Farm & WIT $5,000 scholarship)</li>
+          <li>National Council for Women in Technology (NCWIT) Honoree – 2024</li>
+          <li>Cobb County Certificate of Recognition – Board of Commissioners – 2024</li>
+          <li>WIT Girls Hackathon: <em>Can You Hack It?</em> – Award in Science – 2023</li>
+          <li>Best Social Good Prize – FemTech Berkeley, UC Berkeley – 2022</li>
+          <li>IBM EDX Professional Certificate in Artificial Intelligence – 2021</li>
+          <li>Reflections Essay Competition “I Matter Because...” – Cobb County Winner – 2021</li>
+          <li>Google Garage – Digital Marketing Course Certification – 2020</li>
+          <li>Harvard EDX – Using Python for Research Course Certification – 2020</li>
+          <li>Spark Mindset Cyber Security Camp – Certificates of Completion – 2020</li>
+          <li>SANS Cyber Camp – Certificate of Completion – 2020</li>
+          <li>TYLA Trophy – Speech and Debate on Bitcoin – 3rd Place – 2019</li>
+          <li>Honoring Our Heroes Essay Competition Award – 2019</li>
+          <li>Python.org – Basics into Python – Course Completion Verification – 2018</li>
+          <li>Khan Academy – Basics into SQL – Course Completion Verification – 2017</li>
+          <li>Dazzling Diamonds Essay Writing Contest – 2× Winning Essays – 2014 &amp; 2015</li>
+          <li>Code.org – Courses 1, 2, 3, 4 Completion Certificates – 2014</li>
+        </ul>
+      </section>
+
+      <!-- HACKATHONS -->
+      <section id="hackathons">
+        <h2>Hackathons</h2>
+        <p class="section-tagline">
+          Exploring innovation, rapid prototyping, and teamwork across universities and organizations.
+        </p>
+        <ul class="list">
+          <li>WIT Girls Hackathon: <em>Can You Hack It?</em> – 2023</li>
+          <li>HackGT Catalyst – Georgia Tech – 2021</li>
+          <li>HackDuke – Ideate Design Conference – Duke University – 2021</li>
+          <li>TECHY – Yale University – 2021</li>
+          <li>Hacktech – Caltech – 2021</li>
+          <li>CalHacks “hello:world” – UC Berkeley – 2021</li>
+          <li>FEMTech Berkeley x CalHacks Bootcamp – UC Berkeley – 2021</li>
+        </ul>
+      </section>
+
+      <!-- ACTIVITIES & LEADERSHIP -->
+      <section id="activities">
+        <h2>Extracurricular Activities & Leadership</h2>
+        <p class="section-tagline">
+          Leadership roles across school, national youth organizations, and STEM-focused communities.
+        </p>
+        <ul class="list">
+          <li>
+            Citizen University Youth Collaboratory Member (1 of 24 students selected nationwide).  
+            Visited Chicago, Washington, D.C., and Boston from January 2023 – October 2023 on fully funded trips.
+          </li>
+          <li>Walton High School Student Government Association (SGA) Representative</li>
+          <li>Walton High School ICA Ambassador</li>
+          <li>President & Editor-in-Chief – Walton Magazine</li>
+          <li>Vice President – Walton CyberGirls Team</li>
+          <li>DECA Member</li>
+          <li>Science Olympiad Member</li>
+          <li>Computer Science Honor Society Member</li>
+          <li>Social Studies Honor Society (Rho Kappa) Member</li>
+          <li>President – Muslim Student Association (MSA), Walton High School</li>
+          <li>Robotics Team Member</li>
+          <li>Video Presenter – 2021</li>
+          <li>JUV Marketing Consultant</li>
+          <li>Women in Technology (WIT) Girl Ambassador</li>
+          <li>Lead Organizer – Entrepreneurship Tech Talk – 2021</li>
+          <li>GirlsThreeMinutesScience – Mentor to Middle School Girls</li>
+          <li>Teen Leadership Network (TLN) – Researcher on the Broadcasting Team</li>
+          <li>ETRE Girls Advisory Board Member</li>
+          <li>ETRE Girls TED-Ed Talk Member</li>
+          <li>Teen Scholastic Writer</li>
+          <li>GirlCon Tech – Public Relations Team Member</li>
+        </ul>
+      </section>
+
+      <!-- VOLUNTEER -->
+      <section id="volunteer">
+        <h2>Volunteer Work & Social Impact</h2>
+        <p class="section-tagline">
+          Service focused on youth, education, autism support, and community wellness.
+        </p>
+        <ul class="list">
+          <li>ECIC Summer Camp Volunteer – 150+ hours</li>
+          <li>ECIC Sunday School Teacher – 100+ hours</li>
+          <li>Send a Smile Donation Certificate – 10 hours</li>
+          <li>ECIC Ramadan Daycare Manager – 50 hours</li>
+          <li>
+            Launched <strong>Autistry.Studio</strong> in 2020 to support confidence-building for autistic and special needs children.  
+            Raised funds from individuals and corporations to donate art kits to children (ages 5–16) across the U.S.
+            Partnerships included:
+            <div class="chip-row">
+              <span class="chip">Stanford School of Medicine – PRT for Autism</span>
+              <span class="chip">UC Santa Barbara – Koegel Autism Center</span>
+              <span class="chip">University of Pennsylvania – Penn Speaks for Autism</span>
+              <span class="chip">Duke University – Center for Autism & Brain Development</span>
+              <span class="chip">Pure Hearts of Atlanta</span>
+            </div>
+          </li>
+          <li>ECIC Free Clinic – Assistant Manager & Social Media Manager</li>
+          <li>ECIC Youth Team Leader</li>
+          <li>ECIC Sunday School Teacher (continued)</li>
+          <li>ECIC Daycare Manager during Ramadans</li>
+          <li>ECIC Basketball Coach – Middle School Girls</li>
+          <li>ECIC Free Clinic Manager & Social Media Manager</li>
+          <li>ECIC Arabic Teacher</li>
+        </ul>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills">
+        <h2>Skills</h2>
+        <p class="section-tagline">
+          Technical, leadership, and communication skills developed through coursework, research, hackathons, and service.
+        </p>
+        <div class="skills-grid">
+          <span class="skill">Programming (Python, Java, C/C++)</span>
+          <span class="skill">Circuit analysis & digital logic fundamentals</span>
+          <span class="skill">Public speaking & presentation</span>
+          <span class="skill">Leadership & mentorship (Women in Technology)</span>
+          <span class="skill">Technical writing & engineering documentation</span>
+          <span class="skill">Collaboration & interpersonal communication</span>
+          <span class="skill">Time management & organizational skills</span>
+        </div>
+        <p class="contact-note">
+          Add your contact information (email, LinkedIn, etc.) here if you’d like this to serve as your public portfolio.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      © <span class="accent">Zareenah Ahmed</span> · Portfolio
+    </footer>
+  </div>
+</body>
+</html>
